@@ -1,42 +1,65 @@
-<ion-content [fullscreen]="true" class="login-background">
-  <div class="login-wrapper">
-    <div class="login-container">
+<ion-content class="login-container" [fullscreen]="true">
+  <div class="login-card">
 
-      <!-- Logo y Nombre -->
-      <div class="logo-section">
-        <img src="assets/images/app-icon.png" alt="App icon" class="logo">
-        <h1 class="app-name">NombreDeLaApp</h1>
+    <!-- Columna izquierda -->
+    <div class="login-left">
+      <h2>Inicia Sesión</h2>
+
+      <!-- Correo -->
+      <label for="email">Correo</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="example_user@gmail.com"
+        [(ngModel)]="email"
+        [disabled]="loading"
+      />
+
+      <!-- Contraseña -->
+      <label for="password">Contraseña</label>
+      <div class="password-row">
+        <input
+          [type]="passType"
+          id="password"
+          placeholder="tu_Contraseña_Aquí"
+          [(ngModel)]="password"
+          [disabled]="loading"
+        />
       </div>
 
-      <!-- Texto introductorio -->
-      <p class="subtitle">La aventura está por iniciar, por favor inicia sesión</p>
 
-      <!-- Usuario + Contraseña en mismo bloque -->
-      <div class="input-group">
-        <span class="icon">
-          <img src="assets/images/login-credentials-icon.png" alt="Credenciales">
-        </span>
-        <div class="input-wrapper">
-          <input type="text" placeholder="Usuario" />
-          <input type="password" placeholder="Contraseña" />
-        </div>
-      </div>
+      <a (click)="goToForgot()" class="forgot-password">¿Olvidaste tu contraseña?</a>
 
-      <!-- Botón ingresar -->
-      <button class="btn-primary">Ingresar</button>
+      <!-- Botón iniciar sesión -->
+      <button class="btn-primary" (click)="onLogin()" [disabled]="loading">
+        {{ loading ? 'Ingresando...' : 'Inicia Sesión' }}
+      </button>
 
-      <!-- Recuperar contraseña -->
-      <a href="#" class="recuperar">Recupera Tu Contraseña</a>
+      <!-- Divider opcional -->
+      <div class="divider"></div>
 
-      <!-- Google -->
-      <div class="google-btn">
-        <img src="assets/images/google_icon.png" alt="Google">
-        <span>Ingresar con Google</span>
-      </div>
+      <!-- Google login (placeholder) -->
+      <button class="btn-google" (click)="loginWithGoogle()" [disabled]="loading">
+        <img src="assets/images/google_icon.png" alt="Google" class="google-icon">
+        Continua Con Google
+      </button>
+    </div>
 
-      <!-- Registro -->
-      <p class="registro">No tienes cuenta? <a href="#">Regístrate</a></p>
+    <!-- Columna derecha -->
+    <div class="login-right">
+      <h2>👋 <span class="highlight">Bienvenidos</span></h2>
+      <p class="subtitle">Es un gusto para nosotros tenerte aquí</p>
 
+      <img src="assets/images/login.png" alt="Welcome" class="login-img">
+
+      <p class="welcome-text">
+        Para todo nuestro equipo es un placer que disfrutes nuestra aplicación, aquí es donde las comunidades artistas y fans se encuentran.
+      </p>
+
+      <p class="register-text">
+        ¿No tienes Cuenta?
+        <a (click)="goToRegister()">Regístrate Aquí</a>
+      </p>
     </div>
   </div>
 </ion-content>

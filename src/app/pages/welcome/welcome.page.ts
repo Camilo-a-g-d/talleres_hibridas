@@ -1,24 +1,29 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { IonicModule } from '@ionic/angular';
 import { CommonModule } from '@angular/common';
-import { IonContent } from '@ionic/angular/standalone';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-welcome',
   templateUrl: './welcome.page.html',
   styleUrls: ['./welcome.page.scss'],
   standalone: true,
-  imports: [IonContent, CommonModule, RouterLink]
+  imports: [IonicModule, CommonModule]
 })
-export class WelcomePage implements OnInit {
+export class WelcomePage {
+  currentSlide = 0;
 
-  constructor(
-    private router: Router
-  ) { }
+  constructor(private router: Router) {}
 
-  ngOnInit() { }
+  nextSlide() {
+    if (this.currentSlide < 3) {
+      this.currentSlide++;
+    } else {
+      this.router.navigate(['/login']); // 🔹 Redirige al login al terminar
+    }
+  }
 
-  goToLogin() {
-    this.router.navigate(['/login']);
+  skip() {
+    this.router.navigate(['/login']); // 🔹 Saltar al login
   }
 }

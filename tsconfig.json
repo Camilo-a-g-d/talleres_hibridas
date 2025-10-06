@@ -19,6 +19,11 @@
     "target": "es2022",
     "module": "es2020",
     "lib": ["es2018", "dom"],
+
+    // 👇 Correcciones importantes
+    "types": ["node"],                       // asegura que detecte typings de Node y librerías externas
+    "typeRoots": ["node_modules/@types"],    // busca declaraciones dentro de @types
+    "skipLibCheck": true,                    // evita errores por typings de librerías externas
     "useDefineForClassFields": false
   },
   "angularCompilerOptions": {
